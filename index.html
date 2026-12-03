@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frazingo AI Tutor</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">🦉 Frazingo <span>AI Tutor</span></div>
+    <nav>
+      <button class="nav-btn active" data-view="chat">Chat</button>
+      <button class="nav-btn" data-view="path">Lernpfad</button>
+      <button class="nav-btn" data-view="vocab">Vokabeln</button>
+      <button class="nav-btn" data-view="settings">Sprache &amp; Niveau</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Einstieg: Sprache + Niveau -->
+    <section id="view-onboarding" class="view">
+      <div class="card center-card">
+        <h1>Willkommen bei Frazingo</h1>
+        <p class="muted">Ein Tutor, der immer Zeit für dich. Jeder Chat ist ein Einzelgespräch – nur du und dein Tutor.</p>
+        <label for="onboard-lang">Wähle deine Sprache</label>
+        <div id="onboard-langs" class="lang-grid"></div>
+        <label for="onboard-level">Dein Niveau</label>
+        <div id="onboard-levels" class="level-grid"></div>
+        <button id="onboard-start" class="btn primary big">Erstes Gespräch starten</button>
+        <p class="muted small">Du kannst Sprache und Niveau jederzeit ändern – dein Tutor passt sich automatisch an.</p>
+      </div>
+    </section>
+
+    <!-- Chat -->
+    <section id="view-chat" class="view hidden">
+      <div class="chat-header">
+        <div id="chat-tutor-info" class="muted"></div>
+        <button id="mic-btn" class="btn ghost" title="Sprechen (falls dein Browser es unterstützt)">🎤 Sprechen</button>
+      </div>
+      <div id="chat-log" class="chat-log"></div>
+      <form id="chat-form" class="chat-form">
+        <input id="chat-input" type="text" placeholder="Schreibe auf Englisch, Französisch oder Deutsch…" autocomplete="off" />
+        <button class="btn primary" type="submit">Senden</button>
+      </form>
+    </section>
+
+    <!-- Lernpfad -->
+    <section id="view-path" class="view hidden">
+      <h2>Dein Lernpfad</h2>
+      <p class="muted">Du siehst die vollständige Reihenfolge vor Beginn. Jede Lektion wird freigeschaltet, sobald du die vorherige abgeschlossen hast.</p>
+      <ol id="path-list" class="path-list"></ol>
+    </section>
+
+    <!-- Vokabeln -->
+    <section id="view-vocab" class="view hidden">
+      <h2>Vokabeln</h2>
+      <p class="muted">Ein paar Minuten täglich sind effektiver als eine lange Lernnacht.</p>
+      <div id="vocab-controls" class="vocab-controls"></div>
+      <div id="vocab-list" class="vocab-list"></div>
+    </section>
+
+    <!-- Einstellungen -->
+    <section id="view-settings" class="view hidden">
+      <div class="card">
+        <h2>Sprache &amp; Niveau</h2>
+        <label>Sprache</label>
+        <div id="settings-langs" class="lang-grid"></div>
+        <label>Niveau</label>
+        <div id="settings-levels" class="level-grid"></div>
+        <button id="reset-progress" class="btn danger">Fortschritt zurücksetzen (neu anfangen)</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="muted small">Frazingo AI Tutor – Englisch · Französisch · Deutsch · Spanisch · Italienisch</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

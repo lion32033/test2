@@ -1,0 +1,218 @@
+:root {
+  --bg: #f6f7fb;
+  --card: #ffffff;
+  --ink: #1f2430;
+  --muted: #6b7280;
+  --accent: #5b5bd6;
+  --accent-soft: #eceafd;
+  --ok: #16a34a;
+  --warn: #d97706;
+  --danger: #dc2626;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1.25rem;
+  background: var(--card);
+  border-bottom: 1px solid #e5e7eb;
+  flex-wrap: wrap;
+}
+
+.brand { font-weight: 700; font-size: 1.15rem; }
+.brand span { color: var(--accent); font-weight: 500; }
+
+nav { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+
+.nav-btn {
+  border: none;
+  background: transparent;
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.nav-btn.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+
+main { flex: 1; width: 100%; max-width: 860px; margin: 0 auto; padding: 1.25rem; }
+
+footer { text-align: center; padding: 1rem; }
+
+.card {
+  background: var(--card);
+  border: 1px solid #e5e7eb;
+  border-radius: var(--radius);
+  padding: 1.5rem;
+}
+
+.center-card { max-width: 520px; margin: 2rem auto; text-align: center; }
+.center-card h1 { margin-top: 0; }
+
+.muted { color: var(--muted); }
+.small { font-size: 0.85rem; }
+
+label { display: block; margin: 1.1rem 0 0.5rem; font-weight: 600; font-size: 0.92rem; }
+
+.lang-grid, .level-grid { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; }
+
+.lang-chip, .level-chip {
+  border: 1.5px solid #e5e7eb;
+  background: #fff;
+  border-radius: 999px;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.lang-chip.selected, .level-chip.selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.btn {
+  border: none;
+  border-radius: 10px;
+  padding: 0.55rem 1.1rem;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.btn.primary { background: var(--accent); color: #fff; }
+.btn.primary:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn.ghost { background: #fff; border: 1px solid #e5e7eb; }
+.btn.danger { background: #fee2e2; color: var(--danger); margin-top: 1.25rem; }
+.btn.big { width: 100%; margin-top: 1.4rem; padding: 0.8rem; font-size: 1.05rem; }
+
+.view.hidden { display: none; }
+
+/* Chat */
+.chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+  gap: 0.5rem;
+}
+
+.chat-log {
+  background: var(--card);
+  border: 1px solid #e5e7eb;
+  border-radius: var(--radius);
+  padding: 1rem;
+  height: 55vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.msg { max-width: 78%; padding: 0.65rem 0.9rem; border-radius: 14px; line-height: 1.45; white-space: pre-wrap; }
+.msg.tutor { align-self: flex-start; background: var(--accent-soft); }
+.msg.user { align-self: flex-end; background: #e5e7eb; }
+
+.msg .correction {
+  display: block;
+  margin-top: 0.4rem;
+  padding-top: 0.4rem;
+  border-top: 1px dashed #c7c9f5;
+  font-size: 0.88rem;
+  color: var(--warn);
+}
+
+.msg .speak-btn {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: var(--accent);
+  padding: 0.2rem 0;
+  margin-top: 0.25rem;
+}
+
+.chat-form { display: flex; gap: 0.5rem; margin-top: 0.75rem; }
+
+.chat-form input {
+  flex: 1;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 0.7rem 0.9rem;
+  font-size: 1rem;
+}
+
+/* Lernpfad */
+.path-list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.6rem; }
+
+.path-item {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  background: var(--card);
+  border: 1px solid #e5e7eb;
+  border-radius: var(--radius);
+  padding: 0.85rem 1rem;
+}
+
+.path-item .num {
+  width: 2rem; height: 2rem;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: #e5e7eb;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.path-item.done .num { background: var(--ok); color: #fff; }
+.path-item.current { border-color: var(--accent); }
+.path-item.current .num { background: var(--accent); color: #fff; }
+.path-item.locked { opacity: 0.55; }
+.path-item .title { flex: 1; }
+.path-item .status { font-size: 0.85rem; color: var(--muted); }
+
+/* Vokabeln */
+.vocab-controls { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.vocab-controls button {
+  border: 1px solid #e5e7eb; background: #fff; border-radius: 999px;
+  padding: 0.35rem 0.9rem; cursor: pointer; font-size: 0.9rem;
+}
+.vocab-controls button.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+
+.vocab-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0.75rem; }
+
+.vocab-card {
+  background: var(--card);
+  border: 1px solid #e5e7eb;
+  border-radius: var(--radius);
+  padding: 1rem;
+}
+
+.vocab-card .word { font-weight: 700; font-size: 1.1rem; display: flex; justify-content: space-between; align-items: center; }
+.vocab-card .meaning { color: var(--muted); margin: 0.3rem 0 0.5rem; font-size: 0.92rem; }
+.vocab-card .example { font-size: 0.9rem; font-style: italic; }
+
+.speaker {
+  border: none; background: transparent; cursor: pointer; font-size: 1.05rem;
+}
+
+@media (max-width: 600px) {
+  .msg { max-width: 92%; }
+  .chat-log { height: 50vh; }
+}
